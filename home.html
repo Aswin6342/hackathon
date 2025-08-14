@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPulse - Learning Center</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #4285f4;
+            --sidebar-bg: #f8f9fa;
+            --card-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --progress-bg: #e9ecef;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+        }
+
+        .sidebar {
+            background-color: var(--sidebar-bg);
+            min-height: 100vh;
+            border-right: 1px solid #dee2e6;
+            position: fixed;
+            width: 250px;
+            z-index: 1000;
+        }
+
+        .sidebar .nav-link {
+            color: #6c757d;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin: 2px 10px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar .nav-link:hover {
+            background-color: #e9ecef;
+            color: #495057;
+        }
+
+        .sidebar .nav-link.active {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+
+        .header-section {
+            margin-bottom: 30px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .course-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .course-content {
+            padding: 20px;
+        }
+
+        .progress-section {
+            margin-top: 15px;
+        }
+
+        .progress {
+            height: 8px;
+            border-radius: 4px;
+            background-color: var(--progress-bg);
+        }
+
+        .progress-bar {
+            border-radius: 4px;
+            transition: width 0.6s ease;
+        }
+
+        .course-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .ui-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .ui-tag {
+            background-color: #e3f2fd;
+            color: var(--primary-blue);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        
+        .ui-tag:hover {
+            background-color: #bbdefb;
+            transform: scale(1.05);
+        }
+
+        .ui-tag.active {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        
+        .tab-content-area {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+
+        .nav-tabs {
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .nav-tabs .nav-link {
+            border: none;
+            color: #6c757d;
+            font-weight: 500;
+            padding: 15px 20px;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--primary-blue);
+            background-color: white;
+            border-bottom: 3px solid var(--primary-blue);
+        }
+
+        .chat-widget {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 350px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 1050;
+            display: none;
+        }
+
+        .chat-header {
+            background: var(--primary-blue);
+            color: white;
+            padding: 15px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-body {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+
+        .chat-message.ai {
+            background-color: #f8f9fa;
+            margin-right: auto;
+        }
+
+        .chat-message.user {
+            background-color: var(--primary-blue);
+            color: white;
+            margin-left: auto;
+        }
+
+        .chat-input {
+            padding: 15px;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .chat-toggle {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1051;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-blue);
+            padding: 20px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .see-all-btn {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .see-all-btn:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap me-2"></i>EduPulse
+        </div>
+        <nav class="nav flex-column mt-3">
+            <a class="nav-link" href="#"><i class="fas fa-calendar-alt me-2"></i>Study Plan</a>
+            <a class="nav-link" href="#"><i class="fas fa-robot me-2"></i>AI Chat Bot</a>
+            <a class="nav-link" href="#"><i class="fas fa-chart-line me-2"></i>Performance</a>
+            <a class="nav-link active" href="#"><i class="fas fa-book-open me-2"></i>Learning</a>
+            <a class="nav-link" href="#"><i class="fas fa-question-circle me-2"></i>Help Desk</a>
+            <a class="nav-link" href="#"><i class="fas fa-cog me-2"></i>Settings</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="header-section">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="mb-1">Learning Center</h2>
+                    <p class="text-muted mb-0">Access your study materials, videos, and practice tests</p>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ui-tags">
+            <span class="ui-tag active" data-target="ui-ux-content">UI/UX Designing</span>
+            <span class="ui-tag" data-target="mern-content">Mern Stack</span>
+            <span class="ui-tag" data-target="python-content">Python</span>
+            <span class="ui-tag" data-target="flutter-content">Flutter</span>
+            <span class="ui-tag" data-target="data-science-content">Data Science</span>
+            <div class="d-flex align-items-center ms-auto">
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search courses..." aria-label="Search">
+                    <button class="btn btn-outline-primary" type="submit">Search</button>
+                </form>
+                <a href="#" class="see-all-btn d-flex align-items-center ms-3" data-target="#tabSection">See all</a>
+            </div>
+        </div>
+
+        <div class="tag-content-wrapper">
+            <div id="ui-ux-content" class="tag-content-section">
+                <h5 class="mb-3">UI/UX Designing Courses</h5>
+                <div class="row">
+                    <div class="col-lg-6 col-md-12">
+                        <div class="course-card">
+                            <div class="course-image" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDYwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjVGNUY1Ii8+CjxyZWN0IHg9IjUwIiB5PSI1MCIgd2lkdGg9IjUwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNGRkY5RTYiLz4KPHN2ZyB4PSI3MCIgeT0iNzAiPgo8dGV4dCBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiMzMzMiPmR5L2R4ID0gMng8L3RleHQ+CjwvZz4KPC9zdmc+');">
+                            </div>
+                            <div class="course-content">
+                                <h5 class="mb-2">Advanced UI/UX desingning</h5>
+                                <p class="text-muted small mb-3">Master the core concepts of differential and integral calculus with step-by-step explanations</p>
+                                <div class="progress-section">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="small text-muted">Progress</span>
+                                        <span class="small fw-bold text-primary">75%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                                <div class="course-stats">
+                                    <span class="small text-muted">12 lessons</span>
+                                    <button class="btn btn-primary btn-sm">Continue</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 col-md-12">
+                        <div class="course-card">
+                            <div class="course-image" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDYwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjBGOEZGIi8+CjxjaXJjbGUgY3g9IjE1MCIgY3k9IjEwMCIgcj0iMzAiIGZpbGw9IiM0Mjg1RjQiIG9wYWNpdHk9IjAuMyIvPgo8Y2lyY2xlIGN4PSIzMDAiIGN5PSIxMDAiIHI9IjI1IiBmaWxsPSIjMzRBODUzIiBvcGFjaXR5PSIwLjMiLz4KPHN2ZyB4PSI3MCIgeT0iODAiPgo8dGV4dCBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMzMzMiPkUgPSBtY8KyPC90ZXh0Pgo8L2c+CjwvZz4KPC9zdmc+');">
+                            </div>
+                            <div class="course-content">
+                                <h5 class="mb-2">UI/ux</h5>
+                                <p class="text-muted small mb-3">Explore the fascinating world of UI and its real-world applications</p>
+                                <div class="progress-section">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="small text-muted">Progress</span>
+                                        <span class="small fw-bold text-success">45%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 45%"></div>
+                                    </div>
+                                </div>
+                                <div class="course-stats">
+                                    <span class="small text-muted">18 lessons</span>
+                                    <button class="btn btn-success btn-sm">Continue</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="mern-content" class="tag-content-section" style="display:none;">
+                <h5 class="mb-3">Mern Stack Courses</h5>
+                <div class="row">
+                    <div class="col-lg-6 col-md-12">
+                        <div class="course-card">
+                            <div class="course-image" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDYwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjJGMUY0Ii8+CjxwYXRoIGQ9Ik0zMDAgNTBMNDUwIDEwMEwzMDAgMTUwTDE1MCAxMDBMMzAwIDUwWiIgZmlsbD0iI0YzOTI0NiIvPgo8dGV4dCB4PSIzMDAiIHk9IjEwNSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TUVSTjwvdGV4dD4KPC9zdmc+');">
+                            </div>
+                            <div class="course-content">
+                                <h5 class="mb-2">MERN Stack Development</h5>
+                                <p class="text-muted small mb-3">Build a full-stack web application using MongoDB, Express, React, and Node.js</p>
+                                <div class="progress-section">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="small text-muted">Progress</span>
+                                        <span class="small fw-bold text-warning">90%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                                <div class="course-stats">
+                                    <span class="small text-muted">15 lessons</span>
+                                    <button class="btn btn-warning btn-sm">Continue</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 col-md-12">
+                        <div class="course-card">
+                            <div class="course-image" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDYwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjMEQ0Nzc2Ii8+CjxyZWN0IHg9IjUwIiB5PSI1MCIgd2lkdGg9IjUwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiMyMTMzNEEiIHJ4PSI1Ii8+Cjx0ZXh0IHg9IjEwMCIgeT0iODAiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMwMEZGNDEiPmZ1bmN0aW9uIHNvcnQoYXJyKSB7PC90ZXh0Pgo8dGV4dCB4PSIxMDAiIHk9IjEwMCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzAwRkY0MSI+ICByZXR1cm4gYXJyLnNvcnQoKTsKPC90ZXh0Pgo8dGV4dCB4PSIxMDAiIHk9IjEyMCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzAwRkY0MSI+fTwvdGV4dD4KPC9zdmc+');">
+                            </div>
+                            <div class="course-content">
+                                <h5 class="mb-2">Node.js and Express Essentials</h5>
+                                <p class="text-muted small mb-3">Build a strong foundation in server-side development with Node.js and Express</p>
+                                <div class="progress-section">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="small text-muted">Progress</span>
+                                        <span class="small fw-bold text-info">30%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-info" role="progressbar" style="width: 30%"></div>
+                                    </div>
+                                </div>
+                                <div class="course-stats">
+                                    <span class="small text-muted">22 lessons</span>
+                                    <button class="btn btn-info btn-sm">Start Learning</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="python-content" class="tag-content-section" style="display:none;">
+                <h5 class="mb-3">Python Courses</h5>
+                <div class="text-center py-5">
+                    <i class="fab fa-python fa-3x text-muted mb-3"></i>
+                    <h4>No Python courses available yet</h4>
+                    <p class="text-muted">Stay tuned for new content!</p>
+                </div>
+            </div>
+            
+            <div id="flutter-content" class="tag-content-section" style="display:none;">
+                <h5 class="mb-3">Flutter Courses</h5>
+                <div class="text-center py-5">
+                    <i class="fab fa-flutter fa-3x text-muted mb-3"></i>
+                    <h4>No Flutter courses available yet</h4>
+                    <p class="text-muted">Stay tuned for new content!</p>
+                </div>
+            </div>
+            
+            <div id="data-science-content" class="tag-content-section" style="display:none;">
+                <h5 class="mb-3">Data Science Courses</h5>
+                <div class="text-center py-5">
+                    <i class="fas fa-database fa-3x text-muted mb-3"></i>
+                    <h4>No Data Science courses available yet</h4>
+                    <p class="text-muted">Stay tuned for new content!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content-area mt-4" id="tabSection" style="display:none;">
+            <ul class="nav nav-tabs" id="courseTabs">
+                <li class="nav-item">
+                    <a class="nav-link active" id="video-tab" data-bs-toggle="tab" href="#video-content">Video Lessons</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="notes-tab" data-bs-toggle="tab" href="#notes-content">Notes</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="quizzes-tab" data-bs-toggle="tab" href="#quizzes-content">Quizzes</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="practice-tab" data-bs-toggle="tab" href="#practice-content">Practice Tests</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="topics-tab" data-bs-toggle="tab" href="#topics-content">Suggested Topics</a>
+                </li>
+            </ul>
+
+            <div class="tab-content p-4" id="courseTabContent">
+                <div class="tab-pane fade show active" id="video-content">
+                    <div class="text-center py-5">
+                        <i class="fas fa-video fa-3x text-muted mb-3"></i>
+                        <h4>Video Lessons</h4>
+                        <p class="text-muted">Access your video lessons here.</p>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="notes-content">
+                    <div class="text-center py-5">
+                        <i class="fas fa-sticky-note fa-3x text-muted mb-3"></i>
+                        <h4>Course Notes</h4>
+                        <p class="text-muted">Access your study notes and summaries here</p>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="quizzes-content">
+                    <div class="text-center py-5">
+                        <i class="fas fa-question-circle fa-3x text-muted mb-3"></i>
+                        <h4>Practice Quizzes</h4>
+                        <p class="text-muted">Test your knowledge with interactive quizzes</p>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="practice-content">
+                    <div class="text-center py-5">
+                        <i class="fas fa-clipboard-check fa-3x text-muted mb-3"></i>
+                        <h4>Practice Tests</h4>
+                        <p class="text-muted">Take comprehensive practice tests</p>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="topics-content">
+                    <div class="text-center py-5">
+                        <i class="fas fa-lightbulb fa-3x text-muted mb-3"></i>
+                        <h4>Suggested Topics</h4>
+                        <p class="text-muted">Explore recommended learning topics</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="chat-toggle" onclick="toggleChat()">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header">
+            <div>
+                <i class="fas fa-robot me-2"></i>
+                <strong>EduPulse AI</strong>
+                <br>
+                <small style="opacity: 0.8;">Your Smart Learning Buddy</small>
+            </div>
+            <button class="btn btn-sm btn-link text-white" onclick="toggleChat()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-message ai">
+                Hello! I'm here to help you with your studies. What would you like to learn about today?
+            </div>
+            <div class="chat-message ai">
+                Can you explain calculus derivatives in simple terms?
+            </div>
+            <div class="chat-message user">
+                Sure! Think of a derivative as the rate of change. Imagine you're driving - the derivative tells you how fast your speed is changing at any moment. It's like the speedometer for any changing quantity!
+            </div>
+        </div>
+        <div class="chat-input">
+            <div class="input-group">
+                <input type="text" class="form-control" id="chatInput" placeholder="Ask me anything...">
+                <button class="btn btn-primary" type="button" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Chat functionality
+        function toggleChat() {
+            const chatWidget = document.getElementById('chatWidget');
+            const chatToggle = document.querySelector('.chat-toggle');
+            
+            if (chatWidget.style.display === 'none' || chatWidget.style.display === '') {
+                chatWidget.style.display = 'block';
+                chatToggle.style.display = 'none';
+            } else {
+                chatWidget.style.display = 'none';
+                chatToggle.style.display = 'block';
+            }
+        }
+
+        function sendMessage() {
+            const chatInput = document.getElementById('chatInput');
+            const chatBody = document.getElementById('chatBody');
+            const message = chatInput.value.trim();
+            
+            if (message) {
+                // Add user message
+                const userMessage = document.createElement('div');
+                userMessage.className = 'chat-message user';
+                userMessage.textContent = message;
+                chatBody.appendChild(userMessage);
+                
+                // Clear input
+                chatInput.value = '';
+                
+                // Simulate AI response after delay
+                setTimeout(() => {
+                    const aiMessage = document.createElement('div');
+                    aiMessage.className = 'chat-message ai';
+                    aiMessage.textContent = getAIResponse(message);
+                    chatBody.appendChild(aiMessage);
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                }, 1000);
+                
+                // Scroll to bottom
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+        }
+
+        function getAIResponse(message) {
+            const responses = [
+                "That's a great question! Let me help you understand that concept better.",
+                "I can explain that topic step by step. Would you like a detailed explanation?",
+                "Based on your current progress, here's what I recommend focusing on next...",
+                "Let me break that down into simpler terms for you.",
+                "That's an advanced topic! Let's start with the fundamentals first."
+            ];
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // Allow Enter key to send message
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Progress bar animation
+        window.addEventListener('load', function() {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 500);
+            });
+        });
+
+        // Sidebar navigation
+        document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Mobile sidebar toggle
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('show');
+        }
+
+        // Course card hover effects
+        document.querySelectorAll('.course-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // UI/UX Tag functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const tags = document.querySelectorAll('.ui-tag');
+            const contentSections = document.querySelectorAll('.tag-content-section');
+            const seeAllLink = document.querySelector('.see-all-btn');
+            const tabSection = document.getElementById('tabSection');
+
+            tags.forEach(tag => {
+                tag.addEventListener('click', () => {
+                    // Deactivate all tags
+                    const activeTag = document.querySelector('.ui-tag.active');
+                    if (activeTag) {
+                        activeTag.classList.remove('active');
+                    }
+
+                    // Hide all content sections and the full tab menu
+                    contentSections.forEach(section => {
+                        section.style.display = 'none';
+                    });
+                    if (tabSection) {
+                        tabSection.style.display = 'none';
+                    }
+
+                    // Activate the clicked tag
+                    tag.classList.add('active');
+                    
+                    // Show the corresponding content section
+                    const targetId = tag.getAttribute('data-target');
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.style.display = 'block';
+                    }
+
+                    // Make sure the "See all" link is visible
+                    if (seeAllLink) {
+                        seeAllLink.parentElement.style.display = 'flex';
+                    }
+                });
+            });
+
+            // "See all" link functionality
+            if (seeAllLink && tabSection) {
+                seeAllLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Hide all tag-specific content
+                    contentSections.forEach(section => {
+                        section.style.display = 'none';
+                    });
+
+                    // Show the full tab section
+                    tabSection.style.display = 'block';
+
+                    // Hide the "See all" link and deactivate tags
+                    seeAllLink.parentElement.style.display = 'none';
+                    document.querySelectorAll('.ui-tag').forEach(tag => tag.classList.remove('active'));
+                });
+            }
+
+            // Functionality for the "Learning" sidebar link
+            const learningLink = document.querySelector('.sidebar .nav-link[href="#"]');
+            if (learningLink) {
+                learningLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Reset sidebar active state
+                    document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active'));
+                    learningLink.classList.add('active');
+
+                    // Reset tag active state
+                    const activeTag = document.querySelector('.ui-tag.active');
+                    if (activeTag) {
+                        activeTag.classList.remove('active');
+                    }
+                    const uiUxTag = document.querySelector('.ui-tag[data-target="ui-ux-content"]');
+                    if (uiUxTag) {
+                        uiUxTag.classList.add('active');
+                    }
+
+                    // Hide all other content sections and the tab section
+                    contentSections.forEach(section => {
+                        section.style.display = 'none';
+                    });
+                    if (tabSection) {
+                        tabSection.style.display = 'none';
+                    }
+
+                    // Show the default "old" structured content
+                    const uiUxContent = document.getElementById('ui-ux-content');
+                    if (uiUxContent) {
+                        uiUxContent.style.display = 'block';
+                    }
+
+                    // Show the "See all" link
+                    if (seeAllLink) {
+                        seeAllLink.parentElement.style.display = 'flex';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
